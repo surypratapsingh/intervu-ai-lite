@@ -52,6 +52,21 @@ export const ROLES = {
       { q: 'How do you know when a deal is ready to close?', keywords: ['budget', 'decision', 'timeline', 'signals', 'needs', 'objections', 'commit'] },
     ],
   },
+  frontend: {
+    label: 'Frontend Developer',
+    questions: [
+      { q: 'How do you make a web page load quickly?', keywords: ['bundle', 'lazy', 'cache', 'images', 'compress', 'render', 'size', 'network'] },
+      { q: 'What is the difference between let, const and var?', keywords: ['scope', 'hoisting', 'block', 'const', 'reassign', 'function', 'let'] },
+      { q: 'How do you make a web page accessible to people who use a screen reader?', keywords: ['aria', 'labels', 'keyboard', 'contrast', 'focus', 'alt', 'semantic', 'screen'] },
+      { q: 'Explain the CSS box model.', keywords: ['margin', 'border', 'padding', 'content', 'width', 'box', 'sizing'] },
+      { q: 'How do you manage state in a large React app?', keywords: ['state', 'props', 'context', 'store', 'reducer', 'lift', 'server', 'cache'] },
+      { q: 'What is the difference between client-side and server-side rendering?', keywords: ['browser', 'server', 'html', 'hydration', 'seo', 'first', 'render', 'speed'] },
+      { q: 'How do you test a user interface?', keywords: ['unit', 'integration', 'e2e', 'browser', 'selector', 'mock', 'snapshot', 'user'] },
+      { q: 'Tell me about a UI bug that was hard to find. How did you fix it?', keywords: ['reproduce', 'browser', 'console', 'devtools', 'cause', 'fix', 'regression', 'test'] },
+      { q: 'How do you build a layout that works on phones and on desktops?', keywords: ['responsive', 'breakpoint', 'flex', 'grid', 'mobile', 'viewport', 'fluid', 'touch'] },
+      { q: 'What do you check in a code review of front-end changes?', keywords: ['visual', 'accessibility', 'performance', 'naming', 'review', 'screenshot', 'consistent', 'test'] },
+    ],
+  },
 };
 
 export function pickQuestions(roleId, n = 5, rand = Math.random) {

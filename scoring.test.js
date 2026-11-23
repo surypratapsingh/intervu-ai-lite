@@ -120,7 +120,7 @@ test('scoreSession averages answers and ignores missing pace', () => {
 });
 
 test('question bank: every role has at least 5 questions with keywords', () => {
-  assert.deepEqual(Object.keys(ROLES), ['software', 'analyst', 'marketing', 'sales']);
+  assert.deepEqual(Object.keys(ROLES), ['software', 'analyst', 'marketing', 'sales', 'frontend']);
   for (const role of Object.values(ROLES)) {
     assert.ok(role.questions.length >= 5);
     for (const q of role.questions) assert.ok(q.q && q.keywords.length >= 5);
