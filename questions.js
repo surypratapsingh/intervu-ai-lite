@@ -23,6 +23,9 @@ export const ROLES = {
       { q: 'How do you decide which chart to use?', keywords: ['compare', 'trend', 'distribution', 'bar', 'line', 'scatter', 'audience'] },
       { q: 'What is a p-value, in simple words?', keywords: ['probability', 'null', 'hypothesis', 'chance', 'significance', 'evidence'] },
       { q: 'How do you check that your analysis is correct?', keywords: ['validate', 'cross', 'sample', 'totals', 'peer', 'review', 'assumptions'] },
+      { q: 'What is the difference between mean, median and mode, and when would you use each?', keywords: ['mean', 'median', 'mode', 'average', 'outlier', 'skew', 'middle', 'frequent'] },
+      { q: 'How would you explain a correlation to a manager who is not technical?', keywords: ['correlation', 'causation', 'relationship', 'direction', 'strength', 'example', 'plain', 'cause'] },
+      { q: 'What is a window function in SQL, and when would you use one?', keywords: ['window', 'partition', 'over', 'rank', 'running', 'order', 'lag', 'row'] },
     ],
   },
   marketing: {
