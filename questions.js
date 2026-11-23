@@ -67,6 +67,21 @@ export const ROLES = {
       { q: 'What do you check in a code review of front-end changes?', keywords: ['visual', 'accessibility', 'performance', 'naming', 'review', 'screenshot', 'consistent', 'test'] },
     ],
   },
+  backend: {
+    label: 'Backend Developer',
+    questions: [
+      { q: 'How would you design a REST API for a shopping cart?', keywords: ['endpoint', 'resource', 'status', 'json', 'cart', 'auth', 'version', 'validate'] },
+      { q: 'What is an index in a database, and what does it cost?', keywords: ['index', 'query', 'lookup', 'write', 'storage', 'slow', 'btree', 'scan'] },
+      { q: 'How do you keep an API safe from abuse?', keywords: ['rate', 'limit', 'auth', 'token', 'validate', 'input', 'quota', 'throttle'] },
+      { q: 'What happens when two requests update the same row at the same time?', keywords: ['lock', 'transaction', 'race', 'isolation', 'conflict', 'atomic', 'version', 'commit'] },
+      { q: 'How do you handle a failed call to another service?', keywords: ['timeout', 'retry', 'backoff', 'circuit', 'fallback', 'idempotent', 'log', 'alert'] },
+      { q: 'What is the difference between a queue and a cache?', keywords: ['queue', 'cache', 'async', 'message', 'ttl', 'consumer', 'memory', 'order'] },
+      { q: 'How do you run a database migration on a live system?', keywords: ['migration', 'backup', 'rollback', 'downtime', 'schema', 'test', 'staging', 'batch'] },
+      { q: 'Tell me about a production incident you helped fix.', keywords: ['incident', 'logs', 'cause', 'fix', 'monitor', 'timeline', 'review', 'rollback'] },
+      { q: 'How do you log useful information without leaking personal data?', keywords: ['log', 'level', 'structured', 'personal', 'mask', 'redact', 'request', 'id'] },
+      { q: 'When would you choose a monolith over microservices?', keywords: ['monolith', 'team', 'deploy', 'complexity', 'scale', 'boundary', 'simple', 'cost'] },
+    ],
+  },
 };
 
 export function pickQuestions(roleId, n = 5, rand = Math.random) {

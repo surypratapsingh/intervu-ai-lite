@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { ROLES } from './questions.js';
 import { scoreAnswer } from './scoring.js';
 
-const ROLE_ITEMS = ['analyst', 'frontend'];
+const ROLE_ITEMS = ['analyst', 'frontend', 'backend'];
 
 for (const id of ROLE_ITEMS) {
   test(`role ${id}: label, 10 questions, at least 5 keywords each`, () => {
