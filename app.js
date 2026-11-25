@@ -51,7 +51,7 @@ function askQuestion() {
 }
 
 function startRecording() {
-  speechSynthesis?.cancel();
+  window.speechSynthesis?.cancel();
   const rec = new SR();
   rec.lang = 'en-IN';
   rec.continuous = true;
@@ -88,7 +88,7 @@ function stopRecording() {
 
 $('record').addEventListener('click', () => (state.rec ? stopRecording() : startRecording()));
 $('speak').addEventListener('click', () => speak(state.questions[state.i].q));
-$('quit').addEventListener('click', () => { stopRecording(); speechSynthesis?.cancel(); show('home'); });
+$('quit').addEventListener('click', () => { stopRecording(); window.speechSynthesis?.cancel(); show('home'); });
 
 $('next').addEventListener('click', () => {
   stopRecording();
@@ -111,7 +111,7 @@ function bar(label, score) {
 }
 
 function showResults() {
-  speechSynthesis?.cancel();
+  window.speechSynthesis?.cancel();
   const session = scoreSession(state.answers);
   state.session = session;
   $('results-role').textContent = `${ROLES[state.role].label} · ${new Date().toLocaleDateString()}`;
