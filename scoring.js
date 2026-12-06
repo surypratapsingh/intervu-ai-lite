@@ -5,12 +5,15 @@ export const FILLERS = ['um', 'umm', 'uh', 'uhh', 'uhm', 'er', 'erm', 'ah', 'lik
 export const WEIGHTS = { pace: 20, fillers: 20, length: 25, keywords: 35 };
 export const IDEAL_WPM = [120, 160];
 export const IDEAL_WORDS = [60, 180];
+// Under this many seconds the recording was a mic tap or a blocked mic, not a spoken answer.
+export const MIN_SPOKEN_SECONDS = 3;
 
 const clamp = (n) => Math.max(0, Math.min(100, Math.round(n)));
 // Match words: a Unicode letter run (with combining marks) possibly joined by a dash or apostrophe.
 // This counts Hindi, French, etc. words instead of only ASCII.
 const WORD_RE = /[\p{L}\p{M}\p{N}]+(?:['\-/][\p{L}\p{M}\p{N}]+)*/gu;
-const normalise = (text) => String(text || '').toLowerCase().replace(/[^a-z0-9'\p{L}\p{M}\p{N}]+/gu, ' ').replace(/\s+/g, ' ').trim();
+// Phone keyboards type curly apostrophes (don’t); treat them as straight so one word stays one word.
+const normalise = (text) => String(text || '').toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9'\p{L}\p{M}\p{N}]+/gu, ' ').replace(/\s+/g, ' ').trim();
 
 export const countWords = (text) => (normalise(text).match(WORD_RE) || []).length;
 
@@ -63,7 +66,7 @@ export function weightedOverall(scores) {
 export function scoreAnswer({ text, seconds = null, keywords = [] }) {
   const wordCount = countWords(text);
   const fillers = countFillers(text);
-  const wpm = seconds ? wordsPerMinute(wordCount, seconds) : null;
+  const wpm = seconds >= MIN_SPOKEN_SECONDS ? wordsPerMinute(wordCount, seconds) : null;
   const kw = keywordScore(text, keywords);
   const scores = { pace: paceScore(wpm), fillers: fillerScore(fillers, wordCount), length: lengthScore(wordCount), keywords: kw.score };
   const result = { wordCount, fillers, wpm, matched: kw.matched, missing: kw.missing, scores, overall: weightedOverall(scores) };

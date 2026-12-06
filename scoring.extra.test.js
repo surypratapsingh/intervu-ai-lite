@@ -192,3 +192,16 @@ describe('empty and very long input (R9 item 14)', () => {
     assert.ok(r.tips.length > 0);
   });
 });
+
+describe('R43 health fixes', () => {
+  it('curly apostrophes count as one word, like straight ones', () => {
+    assert.equal(countWords('I don’t know'), countWords("I don't know"));
+    assert.equal(countWords('I don’t know'), 3);
+  });
+  it('a mic tap under 3 seconds does not score pace on a typed answer', () => {
+    const text = 'word '.repeat(100);
+    const r = scoreAnswer({ text, seconds: 0.2, keywords: [] });
+    assert.equal(r.wpm, null);
+    assert.equal(r.scores.pace, null);
+  });
+});

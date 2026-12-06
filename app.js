@@ -1,5 +1,5 @@
 import { ROLES, pickQuestions } from './questions.js';
-import { scoreAnswer, scoreSession } from './scoring.js';
+import { scoreAnswer, scoreSession, MIN_SPOKEN_SECONDS } from './scoring.js';
 
 const $ = (id) => document.getElementById(id);
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -56,6 +56,7 @@ function startRecording() {
   rec.lang = 'en-IN';
   rec.continuous = true;
   rec.interimResults = true;
+  state.err = false;
   const before = $('answer').value.trim();
   rec.onresult = (e) => {
     let text = '';
@@ -63,6 +64,7 @@ function startRecording() {
     $('answer').value = (before ? before + ' ' : '') + text.trim();
   };
   rec.onerror = (e) => {
+    state.err = true;
     $('status').textContent = e.error === 'not-allowed' ? 'Microphone blocked. Allow it in the address bar, or type your answer.' : `Speech error: ${e.error}. You can type instead.`;
   };
   rec.onend = () => stopRecording();
@@ -83,7 +85,8 @@ function stopRecording() {
   rec.stop();
   $('record').textContent = '🎙 Answer again';
   $('record').classList.remove('rec');
-  $('status').textContent = `Recorded ${Math.round(state.spokenSeconds)} s`;
+  // Keep a mic error message on screen; onend fires right after onerror.
+  if (!state.err) $('status').textContent = `Recorded ${Math.round(state.spokenSeconds)} s`;
 }
 
 $('record').addEventListener('click', () => (state.rec ? stopRecording() : startRecording()));
@@ -95,7 +98,7 @@ $('next').addEventListener('click', () => {
   const q = state.questions[state.i];
   const text = $('answer').value;
   // Pace only counts when the answer was spoken.
-  state.answers.push({ q: q.q, text, ...scoreAnswer({ text, seconds: state.spokenSeconds || null, keywords: q.keywords }) });
+  state.answers.push({ q: q.q, text, ...scoreAnswer({ text, seconds: state.spokenSeconds >= MIN_SPOKEN_SECONDS ? state.spokenSeconds : null, keywords: q.keywords }) });
   state.i += 1;
   if (state.i < state.questions.length) askQuestion();
   else showResults();
