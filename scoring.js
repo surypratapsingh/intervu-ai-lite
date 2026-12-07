@@ -43,9 +43,17 @@ export function lengthScore(wordCount) {
 // ponytail: naive suffix stemming (validate ~ validation); a real stemmer if keyword misses show up.
 const stem = (kw) => (kw.length > 4 ? kw.replace(/(ation|ing|ed|es|s|e)$/, '') : kw);
 
+// Long keywords match by stem prefix (validate ~ validation). Short ones (4 letters or fewer) only take a
+// plain suffix, so "log" matches "logs" and "logging" but not "logic", and "bar" does not match "barely".
+export function keywordPattern(keyword) {
+  const kw = keyword.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (kw.length > 4) return new RegExp(`(?<![a-z0-9])${stem(kw)}`);
+  return new RegExp(`(?<![a-z0-9])${kw}(?:${kw.at(-1)}?(?:s|es|ed|ing|er|ers))?(?![a-z0-9])`);
+}
+
 export function keywordScore(text, keywords, target = 3) {
   const t = normalise(text);
-  const matched = keywords.filter((kw) => new RegExp(`(?<![a-z0-9])${stem(kw.toLowerCase())}`).test(t));
+  const matched = keywords.filter((kw) => keywordPattern(kw).test(t));
   return { score: clamp((matched.length / target) * 100), matched, missing: keywords.filter((k) => !matched.includes(k)) };
 }
 
